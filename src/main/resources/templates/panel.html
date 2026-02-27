@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель мониторов</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Настройка монитора</h2>
+
+    <input id="floor" type="number" placeholder="Этаж">
+    <input id="room" type="number" placeholder="Кабинет">
+    <input id="number" type="number" placeholder="Номер монитора">
+
+    <textarea id="text" placeholder="Текст"></textarea>
+    <input id="imageUrl" type="text" placeholder="URL картинки">
+
+    <button onclick="save()">Готово</button>
+</div>
+
+<script>
+    async function save() {
+        const data = {
+            floor: +document.getElementById("floor").value,
+            room: +document.getElementById("room").value,
+            number: +document.getElementById("number").value,
+            text: document.getElementById("text").value,
+            imageUrl: document.getElementById("imageUrl").value
+        };
+
+        const res = await fetch('/api/monitor/save', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+
+        const json = await res.json();
+
+        window.location.href = `/screen/${json.floor}/${json.room}/${json.number}`;
+    }
+</script>
+
+</body>
+</html>

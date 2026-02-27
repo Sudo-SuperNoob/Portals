@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Монитор</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div id="content" class="screen-box">
+    <h2 id="textField">Загрузка...</h2>
+    <img id="imageField" class="screen-img">
+</div>
+
+<script>
+    const parts = window.location.pathname.split('/');
+    const floor = parts[2];
+    const room = parts[3];
+    const number = parts[4];
+
+    async function load() {
+        const res = await fetch(`/api/monitor/${floor}/${room}/${number}`);
+        const monitor = await res.json();
+
+        document.getElementById("textField").innerText = monitor?.text || "Нет данных";
+
+        if (monitor?.imageUrl) {
+            document.getElementById("imageField").src = monitor.imageUrl;
+            document.getElementById("imageField").style.display = "block";
+        } else {
+            document.getElementById("imageField").style.display = "none";
+        }
+    }
+
+    load();
+    setInterval(load, 60000);
+</script>
+
+</body>
+</html>
